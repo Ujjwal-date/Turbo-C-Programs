@@ -1,0 +1,42 @@
+#include <stdio.h>
+
+void main()
+{
+    int a[10][10], n, i, j, flag = 1;
+
+    clrscr();
+
+    printf("Enter order of square matrix: ");
+    scanf("%d", &n);
+
+    if(n < 1 || n > 10)
+    {
+        printf("Invalid matrix size");
+        getch();
+        return;
+    }
+
+    printf("Enter matrix elements:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        for(j = 0; j < n; j++)
+            scanf("%d", &a[i][j]);
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        for(j = 0; j < n; j++)
+        {
+            if(a[i][j] != a[j][i])
+                flag = 0;
+        }
+    }
+
+    if(flag == 1)
+        printf("Matrix is Symmetric");
+    else
+        printf("Matrix is not Symmetric");
+
+    getch();
+}
