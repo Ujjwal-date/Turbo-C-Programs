@@ -1,0 +1,46 @@
+#include <stdio.h>
+
+void main()
+{
+    int a, b, x, y, temp;
+    int gcd, lcm;
+
+    clrscr();
+
+    printf("Enter two numbers: ");
+    scanf("%d%d", &a, &b);
+
+    if(a == 0 || b == 0)
+    {
+        printf("Enter non-zero numbers");
+        getch();
+        return;
+    }
+
+    x = a;
+    y = b;
+
+    if(x < 0)
+        x = -x;
+
+    if(y < 0)
+        y = -y;
+
+    while(y != 0)
+    {
+        temp = y;
+        y = x % y;
+        x = temp;
+    }
+
+    gcd = x;
+    lcm = (a / gcd) * b;
+
+    if(lcm < 0)
+        lcm = -lcm;
+
+    printf("GCD = %d", gcd);
+    printf("\nLCM = %d", lcm);
+
+    getch();
+}
