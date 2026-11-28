@@ -1,0 +1,50 @@
+#include <stdio.h>
+
+void main()
+{
+    int start, end, n, temp, digit;
+    int count, sum, power, i;
+
+    clrscr();
+
+    printf("Enter starting and ending range: ");
+    scanf("%d%d", &start, &end);
+
+    printf("Armstrong numbers are:\n");
+
+    for(n = start; n <= end; n++)
+    {
+        if(n < 0)
+            continue;
+
+        temp = n;
+        count = 0;
+        sum = 0;
+
+        do
+        {
+            count++;
+            temp = temp / 10;
+        } while(temp > 0);
+
+        temp = n;
+
+        do
+        {
+            digit = temp % 10;
+            power = 1;
+
+            for(i = 1; i <= count; i++)
+                power = power * digit;
+
+            sum = sum + power;
+            temp = temp / 10;
+
+        } while(temp > 0);
+
+        if(sum == n)
+            printf("%d ", n);
+    }
+
+    getch();
+}
