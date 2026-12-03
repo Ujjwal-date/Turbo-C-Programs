@@ -1,0 +1,67 @@
+#include <stdio.h>
+
+struct employee
+{
+    int id;
+    char name[30];
+    float basic, hra, da, gross;
+};
+
+void main()
+{
+    struct employee e[50];
+    int n, i;
+
+    clrscr();
+
+    printf("Enter number of employees: ");
+    scanf("%d", &n);
+
+    if(n < 1 || n > 50)
+    {
+        printf("Invalid number of employees");
+        getch();
+        return;
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        printf("\nEmployee %d Details\n", i + 1);
+
+        printf("Enter ID: ");
+        scanf("%d", &e[i].id);
+
+        printf("Enter Name: ");
+        scanf(" %29[^\n]", e[i].name);
+
+        printf("Enter Basic Salary: ");
+        scanf("%f", &e[i].basic);
+
+        if(e[i].basic < 0)
+        {
+            printf("Invalid salary");
+            getch();
+            return;
+        }
+
+        e[i].hra = e[i].basic * 0.20;
+        e[i].da = e[i].basic * 0.10;
+
+        e[i].gross = e[i].basic +
+                     e[i].hra + e[i].da;
+    }
+
+    printf("\n===== EMPLOYEE PAYROLL =====\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("\nEmployee ID: %d", e[i].id);
+        printf("\nName: %s", e[i].name);
+        printf("\nBasic Salary: %.2f", e[i].basic);
+        printf("\nHRA: %.2f", e[i].hra);
+        printf("\nDA: %.2f", e[i].da);
+        printf("\nGross Salary: %.2f\n", e[i].gross);
+    }
+
+    getch();
+}
