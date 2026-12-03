@@ -1,0 +1,45 @@
+#include <stdio.h>
+
+void transpose(int a[10][10], int r, int c)
+{
+    int i, j;
+
+    printf("\nTranspose Matrix:\n");
+
+    for(i = 0; i < c; i++)
+    {
+        for(j = 0; j < r; j++)
+            printf("%d\t", a[j][i]);
+
+        printf("\n");
+    }
+}
+
+void main()
+{
+    int a[10][10], r, c, i, j;
+
+    clrscr();
+
+    printf("Enter rows and columns: ");
+    scanf("%d%d", &r, &c);
+
+    if(r < 1 || r > 10 || c < 1 || c > 10)
+    {
+        printf("Invalid matrix size");
+        getch();
+        return;
+    }
+
+    printf("Enter matrix elements:\n");
+
+    for(i = 0; i < r; i++)
+    {
+        for(j = 0; j < c; j++)
+            scanf("%d", &a[i][j]);
+    }
+
+    transpose(a, r, c);
+
+    getch();
+}
