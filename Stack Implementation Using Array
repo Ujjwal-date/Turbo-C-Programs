@@ -1,0 +1,86 @@
+#include <stdio.h>
+
+int stack[50], top = -1;
+
+void push(int value)
+{
+    if(top == 49)
+        printf("\nStack Overflow");
+    else
+    {
+        top++;
+        stack[top] = value;
+        printf("\n%d pushed into stack", value);
+    }
+}
+
+void pop()
+{
+    if(top == -1)
+        printf("\nStack Underflow");
+    else
+    {
+        printf("\nDeleted element = %d", stack[top]);
+        top--;
+    }
+}
+
+void display()
+{
+    int i;
+
+    if(top == -1)
+        printf("\nStack is empty");
+    else
+    {
+        printf("\nStack elements:\n");
+
+        for(i = top; i >= 0; i--)
+            printf("%d\n", stack[i]);
+    }
+}
+
+void main()
+{
+    int choice, value;
+
+    clrscr();
+
+    do
+    {
+        printf("\n\n1. Push");
+        printf("\n2. Pop");
+        printf("\n3. Display");
+        printf("\n4. Exit");
+
+        printf("\nEnter choice: ");
+        scanf("%d", &choice);
+
+        switch(choice)
+        {
+            case 1:
+                printf("Enter value: ");
+                scanf("%d", &value);
+                push(value);
+                break;
+
+            case 2:
+                pop();
+                break;
+
+            case 3:
+                display();
+                break;
+
+            case 4:
+                printf("Exiting...");
+                break;
+
+            default:
+                printf("Invalid choice");
+        }
+
+    } while(choice != 4);
+
+    getch();
+}
