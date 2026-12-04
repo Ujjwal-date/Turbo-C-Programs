@@ -1,0 +1,81 @@
+#include <stdio.h>
+
+float balance = 1000.0;
+
+void deposit(float amount)
+{
+    if(amount > 0)
+    {
+        balance += amount;
+        printf("\nAmount deposited successfully");
+    }
+    else
+        printf("\nInvalid amount");
+}
+
+void withdraw(float amount)
+{
+    if(amount <= 0)
+        printf("\nInvalid amount");
+    else if(amount > balance)
+        printf("\nInsufficient balance");
+    else
+    {
+        balance -= amount;
+        printf("\nAmount withdrawn successfully");
+    }
+}
+
+void checkBalance()
+{
+    printf("\nCurrent Balance = Rs. %.2f", balance);
+}
+
+void main()
+{
+    int choice;
+    float amount;
+
+    clrscr();
+
+    do
+    {
+        printf("\n\n===== BANKING SYSTEM =====");
+        printf("\n1. Deposit");
+        printf("\n2. Withdraw");
+        printf("\n3. Check Balance");
+        printf("\n4. Exit");
+
+        printf("\nEnter choice: ");
+        scanf("%d", &choice);
+
+        switch(choice)
+        {
+            case 1:
+                printf("Enter deposit amount: ");
+                scanf("%f", &amount);
+                deposit(amount);
+                break;
+
+            case 2:
+                printf("Enter withdrawal amount: ");
+                scanf("%f", &amount);
+                withdraw(amount);
+                break;
+
+            case 3:
+                checkBalance();
+                break;
+
+            case 4:
+                printf("\nThank you for using our system");
+                break;
+
+            default:
+                printf("\nInvalid choice");
+        }
+
+    } while(choice != 4);
+
+    getch();
+}
