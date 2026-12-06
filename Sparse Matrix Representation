@@ -1,0 +1,53 @@
+#include <stdio.h>
+
+void main()
+{
+    int a[10][10];
+    int r, c, i, j, count = 0;
+
+    clrscr();
+
+    printf("Enter rows and columns: ");
+    scanf("%d%d", &r, &c);
+
+    if(r < 1 || r > 10 || c < 1 || c > 10)
+    {
+        printf("Invalid matrix size");
+        getch();
+        return;
+    }
+
+    printf("Enter matrix elements:\n");
+
+    for(i = 0; i < r; i++)
+    {
+        for(j = 0; j < c; j++)
+        {
+            scanf("%d", &a[i][j]);
+
+            if(a[i][j] != 0)
+                count++;
+        }
+    }
+
+    printf("\nTriplet Representation:\n");
+    printf("Row\tColumn\tValue\n");
+
+    printf("%d\t%d\t%d\n", r, c, count);
+
+    for(i = 0; i < r; i++)
+    {
+        for(j = 0; j < c; j++)
+        {
+            if(a[i][j] != 0)
+                printf("%d\t%d\t%d\n", i, j, a[i][j]);
+        }
+    }
+
+    if(count < (r * c) / 2)
+        printf("\nMatrix is Sparse");
+    else
+        printf("\nMatrix is not Sparse");
+
+    getch();
+}
