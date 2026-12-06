@@ -1,0 +1,72 @@
+#include <stdio.h>
+
+struct book
+{
+    int id;
+    char name[40];
+    char author[30];
+    int available;
+};
+
+void main()
+{
+    struct book b[50];
+    int n, i, search, found = 0;
+
+    clrscr();
+
+    printf("Enter number of books: ");
+    scanf("%d", &n);
+
+    if(n < 1 || n > 50)
+    {
+        printf("Invalid number of books");
+        getch();
+        return;
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        printf("\nEnter Book %d Details\n", i + 1);
+
+        printf("Book ID: ");
+        scanf("%d", &b[i].id);
+
+        printf("Book Name: ");
+        scanf(" %39[^\n]", b[i].name);
+
+        printf("Author Name: ");
+        scanf(" %29[^\n]", b[i].author);
+
+        printf("Availability (1 = Yes, 0 = No): ");
+        scanf("%d", &b[i].available);
+    }
+
+    printf("\nEnter Book ID to search: ");
+    scanf("%d", &search);
+
+    for(i = 0; i < n; i++)
+    {
+        if(b[i].id == search)
+        {
+            found = 1;
+
+            printf("\nBook Found!");
+            printf("\nBook ID: %d", b[i].id);
+            printf("\nBook Name: %s", b[i].name);
+            printf("\nAuthor: %s", b[i].author);
+
+            if(b[i].available == 1)
+                printf("\nStatus: Available");
+            else
+                printf("\nStatus: Not Available");
+
+            break;
+        }
+    }
+
+    if(!found)
+        printf("\nBook not found");
+
+    getch();
+}
