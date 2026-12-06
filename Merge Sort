@@ -1,0 +1,70 @@
+#include <stdio.h>
+
+void merge(int a[], int low, int mid, int high)
+{
+    int temp[100];
+    int i = low, j = mid + 1, k = 0;
+
+    while(i <= mid && j <= high)
+    {
+        if(a[i] <= a[j])
+            temp[k++] = a[i++];
+        else
+            temp[k++] = a[j++];
+    }
+
+    while(i <= mid)
+        temp[k++] = a[i++];
+
+    while(j <= high)
+        temp[k++] = a[j++];
+
+    for(i = low, k = 0; i <= high; i++, k++)
+        a[i] = temp[k];
+}
+
+void mergeSort(int a[], int low, int high)
+{
+    int mid;
+
+    if(low < high)
+    {
+        mid = (low + high) / 2;
+
+        mergeSort(a, low, mid);
+        mergeSort(a, mid + 1, high);
+
+        merge(a, low, mid, high);
+    }
+}
+
+void main()
+{
+    int a[100], n, i;
+
+    clrscr();
+
+    printf("Enter array size: ");
+    scanf("%d", &n);
+
+    if(n < 1 || n > 100)
+    {
+        printf("Invalid array size");
+        getch();
+        return;
+    }
+
+    printf("Enter elements:\n");
+
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    mergeSort(a, 0, n - 1);
+
+    printf("\nSorted Array:\n");
+
+    for(i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    getch();
+}
