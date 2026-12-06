@@ -1,0 +1,102 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+void insert(int value)
+{
+    struct node *newnode, *temp;
+
+    newnode = (struct node *)malloc(sizeof(struct node));
+
+    if(newnode == NULL)
+    {
+        printf("Memory allocation failed");
+        return;
+    }
+
+    newnode->data = value;
+    newnode->next = NULL;
+
+    if(head == NULL)
+        head = newnode;
+    else
+    {
+        temp = head;
+
+        while(temp->next != NULL)
+            temp = temp->next;
+
+        temp->next = newnode;
+    }
+}
+
+void reverse()
+{
+    struct node *prev = NULL;
+    struct node *current = head;
+    struct node *nextnode;
+
+    while(current != NULL)
+    {
+        nextnode = current->next;
+        current->next = prev;
+        prev = current;
+        current = nextnode;
+    }
+
+    head = prev;
+}
+
+void display()
+{
+    struct node *temp = head;
+
+    while(temp != NULL)
+    {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+
+    printf("NULL");
+}
+
+void main()
+{
+    int n, i, value;
+
+    clrscr();
+
+    printf("Enter number of nodes: ");
+    scanf("%d", &n);
+
+    if(n < 1 || n > 50)
+    {
+        printf("Invalid number of nodes");
+        getch();
+        return;
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        printf("Enter value: ");
+        scanf("%d", &value);
+        insert(value);
+    }
+
+    printf("\nOriginal List:\n");
+    display();
+
+    reverse();
+
+    printf("\n\nReversed List:\n");
+    display();
+
+    getch();
+}
