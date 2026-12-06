@@ -1,0 +1,45 @@
+#include <stdio.h>
+
+void main()
+{
+    char str[200], word[50], longest[50];
+    int i = 0, j = 0, max = 0;
+
+    clrscr();
+
+    printf("Enter a sentence: ");
+    scanf(" %199[^\n]", str);
+
+    while(1)
+    {
+        if(str[i] != ' ' && str[i] != '\0')
+        {
+            if(j < 49)
+                word[j++] = str[i];
+        }
+        else
+        {
+            word[j] = '\0';
+
+            if(j > max)
+            {
+                max = j;
+
+                for(int k = 0; k <= j; k++)
+                    longest[k] = word[k];
+            }
+
+            j = 0;
+
+            if(str[i] == '\0')
+                break;
+        }
+
+        i++;
+    }
+
+    printf("\nLongest Word: %s", longest);
+    printf("\nLength: %d", max);
+
+    getch();
+}
