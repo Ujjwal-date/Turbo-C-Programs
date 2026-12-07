@@ -1,0 +1,116 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+void insert(int value)
+{
+    struct node *newnode, *temp;
+
+    newnode = (struct node *)malloc(sizeof(struct node));
+
+    if(newnode == NULL)
+        return;
+
+    newnode->data = value;
+    newnode->next = NULL;
+
+    if(head == NULL)
+        head = newnode;
+    else
+    {
+        temp = head;
+
+        while(temp->next != NULL)
+            temp = temp->next;
+
+        temp->next = newnode;
+    }
+}
+
+void deleteNode(int value)
+{
+    struct node *temp, *prev;
+
+    temp = head;
+    prev = NULL;
+
+    while(temp != NULL && temp->data != value)
+    {
+        prev = temp;
+        temp = temp->next;
+    }
+
+    if(temp == NULL)
+    {
+        printf("\nElement not found");
+        return;
+    }
+
+    if(prev == NULL)
+        head = temp->next;
+    else
+        prev->next = temp->next;
+
+    free(temp);
+
+    printf("\nNode deleted successfully");
+}
+
+void display()
+{
+    struct node *temp = head;
+
+    printf("\nLinked List: ");
+
+    while(temp != NULL)
+    {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+
+    printf("NULL");
+}
+
+void main()
+{
+    int n, i, value, key;
+
+    clrscr();
+
+    printf("Enter number of nodes: ");
+    scanf("%d", &n);
+
+    if(n < 1 || n > 50)
+    {
+        printf("Invalid number of nodes");
+        getch();
+        return;
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        printf("Enter value: ");
+        scanf("%d", &value);
+        insert(value);
+    }
+
+    printf("\nOriginal List:");
+    display();
+
+    printf("\nEnter value to delete: ");
+    scanf("%d", &key);
+
+    deleteNode(key);
+
+    printf("\nUpdated List:");
+    display();
+
+    getch();
+}
