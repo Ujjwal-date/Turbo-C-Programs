@@ -1,0 +1,99 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *prev;
+    struct node *next;
+};
+
+void main()
+{
+    struct node *head, *tail, *temp, *newnode;
+    int choice, value;
+
+    clrscr();
+
+    head = NULL;
+    tail = NULL;
+
+    do
+    {
+        printf("\n1. Insert");
+        printf("\n2. Display Forward");
+        printf("\n3. Display Backward");
+        printf("\n4. Exit");
+        printf("\nEnter choice: ");
+        scanf("%d", &choice);
+
+        switch(choice)
+        {
+            case 1:
+                newnode = (struct node *)malloc(sizeof(struct node));
+
+                if(newnode == NULL)
+                {
+                    printf("Memory allocation failed.");
+                    break;
+                }
+
+                printf("Enter value: ");
+                scanf("%d", &value);
+
+                newnode->data = value;
+                newnode->next = NULL;
+                newnode->prev = tail;
+
+                if(head == NULL)
+                    head = newnode;
+                else
+                    tail->next = newnode;
+
+                tail = newnode;
+
+                printf("Node inserted.");
+                break;
+
+            case 2:
+                temp = head;
+
+                printf("Forward: ");
+
+                while(temp != NULL)
+                {
+                    printf("%d ", temp->data);
+                    temp = temp->next;
+                }
+                break;
+
+            case 3:
+                temp = tail;
+
+                printf("Backward: ");
+
+                while(temp != NULL)
+                {
+                    printf("%d ", temp->data);
+                    temp = temp->prev;
+                }
+                break;
+
+            case 4:
+                break;
+
+            default:
+                printf("Invalid choice.");
+        }
+
+    } while(choice != 4);
+
+    while(head != NULL)
+    {
+        temp = head;
+        head = head->next;
+        free(temp);
+    }
+
+    getch();
+}
