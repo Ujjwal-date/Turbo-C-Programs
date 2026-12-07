@@ -1,0 +1,75 @@
+#include <stdio.h>
+#include <ctype.h>
+
+void main()
+{
+    char exp[100];
+    int stack[100];
+    int top, i, a, b, result;
+
+    clrscr();
+
+    top = -1;
+
+    printf("Enter postfix expression: ");
+    scanf("%99s", exp);
+
+    for(i = 0; exp[i] != '\0'; i++)
+    {
+        if(isdigit(exp[i]))
+        {
+            stack[++top] = exp[i] - '0';
+        }
+        else
+        {
+            if(top < 1)
+            {
+                printf("Invalid expression.");
+                getch();
+                return;
+            }
+
+            b = stack[top--];
+            a = stack[top--];
+
+            switch(exp[i])
+            {
+                case '+':
+                    result = a + b;
+                    break;
+
+                case '-':
+                    result = a - b;
+                    break;
+
+                case '*':
+                    result = a * b;
+                    break;
+
+                case '/':
+                    if(b == 0)
+                    {
+                        printf("Division by zero.");
+                        getch();
+                        return;
+                    }
+                    result = a / b;
+                    break;
+
+                default:
+                    printf("Invalid operator.");
+                    getch();
+                    return;
+            }
+
+            stack[++top] = result;
+        }
+    }
+
+    if(top == 0)
+        printf("Result = %d", stack[top]);
+    else
+        printf("Invalid expression.");
+
+    getch();
+}
