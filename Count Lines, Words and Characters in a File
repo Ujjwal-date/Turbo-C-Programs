@@ -1,0 +1,59 @@
+#include <stdio.h>
+
+void main()
+{
+    FILE *fp;
+    char filename[50];
+    int ch, lines, words, characters;
+    int inWord, hasContent;
+
+    clrscr();
+
+    lines = 0;
+    words = 0;
+    characters = 0;
+    inWord = 0;
+    hasContent = 0;
+
+    printf("Enter file name: ");
+    scanf("%49s", filename);
+
+    fp = fopen(filename, "r");
+
+    if(fp == NULL)
+    {
+        printf("Unable to open file.");
+        getch();
+        return;
+    }
+
+    while((ch = fgetc(fp)) != EOF)
+    {
+        characters++;
+        hasContent = 1;
+
+        if(ch == '\n')
+            lines++;
+
+        if(ch == ' ' || ch == '\n' || ch == '\t')
+        {
+            inWord = 0;
+        }
+        else if(inWord == 0)
+        {
+            words++;
+            inWord = 1;
+        }
+    }
+
+    if(hasContent && ch != '\n')
+        lines++;
+
+    fclose(fp);
+
+    printf("\nTotal Characters: %d", characters);
+    printf("\nTotal Words: %d", words);
+    printf("\nTotal Lines: %d", lines);
+
+    getch();
+}
