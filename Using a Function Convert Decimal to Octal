@@ -1,0 +1,38 @@
+#include <stdio.h>
+#include <conio.h>
+
+void decToOctal(int n) {
+    int octal[20], i = 0, j;
+    
+    if(n == 0) {
+        printf("Octal equivalent = 0");
+        return;
+    }
+    
+    while(n > 0) {
+        octal[i] = n % 8;
+        n = n / 8;
+        i++;
+    }
+    
+    printf("Octal equivalent = ");
+    for(j = i - 1; j >= 0; j--) {
+        printf("%d", octal[j]);
+    }
+}
+
+void main() {
+    int n;
+    clrscr();
+    
+    printf("Enter a decimal number: ");
+    scanf("%d", &n);
+    
+    if(n < 0) {
+        printf("Enter a non-negative number");
+    } else {
+        decToOctal(n);
+    }
+    
+    getch();
+}
