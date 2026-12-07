@@ -1,0 +1,61 @@
+#include <stdio.h>
+
+void main()
+{
+    int a[20], b[20], result[40];
+    int d1, d2, i, j;
+
+    clrscr();
+
+    printf("Enter degree of first polynomial: ");
+    scanf("%d", &d1);
+
+    printf("Enter degree of second polynomial: ");
+    scanf("%d", &d2);
+
+    if(d1 < 0 || d2 < 0 || d1 + d2 >= 40)
+    {
+        printf("Invalid degree.");
+        getch();
+        return;
+    }
+
+    printf("\nEnter coefficients of first polynomial:\n");
+
+    for(i = 0; i <= d1; i++)
+    {
+        printf("Coefficient of x^%d: ", i);
+        scanf("%d", &a[i]);
+    }
+
+    printf("\nEnter coefficients of second polynomial:\n");
+
+    for(i = 0; i <= d2; i++)
+    {
+        printf("Coefficient of x^%d: ", i);
+        scanf("%d", &b[i]);
+    }
+
+    for(i = 0; i <= d1 + d2; i++)
+        result[i] = 0;
+
+    for(i = 0; i <= d1; i++)
+    {
+        for(j = 0; j <= d2; j++)
+        {
+            result[i + j] += a[i] * b[j];
+        }
+    }
+
+    printf("\nMultiplication Result:\n");
+
+    for(i = d1 + d2; i >= 0; i--)
+    {
+        printf("%d", result[i]);
+
+        if(i > 0)
+            printf("x^%d + ", i);
+    }
+
+    getch();
+}
